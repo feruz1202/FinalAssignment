@@ -58,7 +58,7 @@ std::optional<std::string> Client::get(std::string key) {
         case 3:
             return std::get<RespBulkStr>(response.data).data;
         case 5:
-            return nullptr;
+            return std::nullopt;
         default:
             throw std::runtime_error("unexpected type from the server");
     }
